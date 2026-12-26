@@ -1,0 +1,51 @@
+
+{
+  "version": 1,
+  "author": "Your Name",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr",
+      "top": -80,
+      "left": 250,
+      "attrs": {
+        "lux": "100"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led",
+      "top": 130,
+      "left": 250,
+      "attrs": {
+        "color": "yellow"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 130,
+      "left": 160,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    ["esp:3V3", "ldr:VCC", "red", []],
+    ["esp:GND.1", "ldr:GND", "black", []],
+    ["esp:34", "ldr:AO", "green", []],
+    ["esp:18", "r1:1", "blue", []],
+    ["r1:2", "led:A", "blue", []],
+    ["led:C", "esp:GND.1", "black", []]
+  ],
+  "dependencies": {}
+}
